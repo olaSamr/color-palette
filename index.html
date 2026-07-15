@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Color Palette From Any Photo</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Color Palette <span class="accent">From Any Photo</span></h1>
+      <p class="subtitle">Drop an image, get its dominant colors. Pure JS, no backend.</p>
+    </header>
+
+    <main>
+      <!-- Drop zone -->
+      <div id="drop-zone" class="drop-zone">
+        <div class="drop-zone-content">
+          <svg class="drop-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <path d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+          </svg>
+          <p class="drop-text">Drag & drop an image here</p>
+          <p class="drop-subtext">or click to browse</p>
+        </div>
+        <input type="file" id="file-input" accept="image/*" hidden>
+      </div>
+
+      <!-- Settings -->
+      <div id="settings" class="settings">
+        <label class="setting-label">
+          Colors to extract:
+          <input type="range" id="color-count" min="3" max="10" value="6">
+          <span id="color-count-display">6</span>
+        </label>
+      </div>
+
+      <!-- Preview + Palette area -->
+      <div id="results" class="results hidden">
+        <div class="preview-section">
+          <img id="preview-img" alt="Uploaded image preview">
+        </div>
+
+        <div class="palette-section">
+          <h2>Extracted Palette</h2>
+          <div id="palette" class="palette"></div>
+
+          <div class="export-buttons">
+            <button id="export-css" class="btn btn-export">Copy as CSS Variables</button>
+            <button id="export-tailwind" class="btn btn-export">Copy as Tailwind Config</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Toast notification -->
+      <div id="toast" class="toast hidden">Copied!</div>
+    </main>
+
+    <!-- Hidden canvas for pixel extraction -->
+    <canvas id="analysis-canvas" hidden></canvas>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
